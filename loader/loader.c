@@ -135,8 +135,8 @@ void loader_cleanup() {
 /*
  * Load (lazily) and run the ELF executable file
  */
-void load_and_run_elf(char **exe) {
-  fd = open(exe[1], O_RDONLY);
+void load_and_run_elf(char *exe) {
+  fd = open(exe, O_RDONLY);
   if (fd < 0) { perror("File cannot be opened"); exit(1); }
 
   ehdr = (Elf32_Ehdr *)malloc(sizeof(Elf32_Ehdr));
