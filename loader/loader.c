@@ -55,10 +55,10 @@ static Elf32_Phdr* find_segment(uint32_t addr) {
     return NULL; // Address not found in any segment
 }
 
-/*
- * Calculate how many bytes in the 4KB page are actually used by PT_LOAD segments.
- * Any unused space inside the allocated 4KB page counts as internal fragmentation.
- */
+
+ //* Calculate how many bytes in the 4KB page are actually used by PT_LOAD segments.
+ //* Any unused space inside the allocated 4KB page counts as internal fragmentation.
+ 
 static int covered_bytes(uint32_t page_start) {
     int total_used = 0;
     uint32_t page_end = page_start + page_size;
@@ -81,9 +81,9 @@ static int covered_bytes(uint32_t page_start) {
     return total_used;
 }
 
-/*
- * Fill the newly mapped 4KB memory page with contents from the ELF executable file.
- */
+
+ //* Fill the newly mapped 4KB memory page with contents from the ELF executable file.
+ 
 static int fill_page(uint32_t page_start) {
     uint32_t page_end = page_start + page_size;
 
