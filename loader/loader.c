@@ -149,6 +149,7 @@ static void my_handler(int signal, siginfo_t* info, void* context) {
         internal_frag_bytes += (page_size - covered_bytes(page_start));
     }
 }
+//=======================================================================================================================
 
 // Function to load ELF header and start execution
 void load_and_run_elf(char* exe) {
